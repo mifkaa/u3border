@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        #preloader {
+            position: fixed;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #ffffff;
+            opacity: 1;
+            z-index: 9999;
+        }
+
+        #preloader.close {
+            transition: all 0.5s 0.5s;
+            opacity: 0;
+        }
+
+        #preloader .logoSmall {
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+
+            width: 69px;
+            height: 80px;
+
+            animation: loading 3s infinite ease-in-out;
+        }
+
+        @keyframes loading {
+
+            100%,
+            0% {
+                /* transform: translateY(0); */
+                transform: translate(-50%, -50%) translateY(0px);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) translateY(-20px);
+            }
+        }
+
+        #preloader .text {
+            position: absolute;
+
+            /* bottom: 40px; */
+            bottom: 180px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            font-size: 20px;
+            color: var(--mainBlack);
+
+            opacity: 1;
+            animation: loadingText 4s !important;
+        }
+
+        @keyframes loadingText {
+            0% {
+                opacity: 0;
+            }
+
+            75% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="index-css.css">
+</head>
+
+<body class="noScroll">
+    <header>
+        <div class="headerBox">
+            <a href="#first" draggable="false" class="logo">
+                <img class=" logoBig" src="style/logo/Лого_темный.png" alt="">
+                <!-- <img class=" logoSmall" src="style/logo/Лого_домик_темный.png" alt=""> -->
+            </a>
+
+            <div class="menu">
+
+                <a href="#directions" draggable="false"> направления
+                </a>
+                <a href="#teachers" draggable="false"> преподаватели
+                    <!-- <div class="dot"></div> -->
+                </a>
+                <a href="#timetable" draggable="false">расписание
+                </a>
+                <a href="#price" draggable="false">стоимость
+                </a>
+                <a href="#rent" draggable="false">аренда
+                </a>
+                <a href="#questions " draggable="false">вопросы
+                </a>
+                <a href="#contacts" draggable="false">контакты
+                </a>
+
+            </div>
+
+            <div class="burger">
+                <svg viewBox="0 0 32 32">
+                    <path class="line line-top-bottom"
+                        d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22">
+                    </path>
+                    <path class="line" d="M7 16 27 16"></path>
+                </svg>
+            </div>
+        </div>
+        <div class="menuBurger">
+
+            <a href="#directions" draggable="false">направления
+                <svg viewBox="0 0 24 24">
+                    <g>
+                        <path
+                            d="M10.811,18.707,9.4,17.293,14.689,12,9.4,6.707l1.415-1.414L16.1,10.586a2,2,0,0,1,0,2.828Z" />
+                    </g>
+                </svg>
+            </a>
+            <a href="#teachers" draggable="false">
+                преподаватели
+                <svg viewBox="0 0 24 24">
+                    <g>
+                        <path
+                            d="M10.811,18.707,9.4,17.293,14.689,12,9.4,6.707l1.415-1.414L16.1,10.586a2,2,0,0,1,0,2.828Z" />
+                    </g>
+                </svg>
+            </a>
+            <a href="#timetable" draggable="false">расписание
+                <svg viewBox="0 0 24 24">
+                    <g>
+                        <path
+                            d="M10.811,18.707,9.4,17.293,14.689,12,9.4,6.707l1.415-1.414L16.1,10.586a2,2,0,0,1,0,2.828Z" />
+                    </g>
+                </svg>
+            </a>
+            <a href="#price" draggable="false">стоимость
+                <svg viewBox="0 0 24 24">
+                    <g>
+                        <path
+                            d="M10.811,18.707,9.4,17.293,14.689,12,9.4,6.707l1.415-1.414L16.1,10.586a2,2,0,0,1,0,2.828Z" />
+                    </g>
+                </svg>
+            </a>
+            <a href="#rent" draggable="false">аренда
+                <svg viewBox="0 0 24 24">
+                    <g>
+                        <path
+                            d="M10.811,18.707,9.4,17.293,14.689,12,9.4,6.707l1.415-1.414L16.1,10.586a2,2,0,0,1,0,2.828Z" />
+                    </g>
+                </svg>
+            </a>
+            <a href="#questions" draggable="false">вопросы
+                <svg viewBox="0 0 24 24">
+                    <g>
+                        <path
+                            d="M10.811,18.707,9.4,17.293,14.689,12,9.4,6.707l1.415-1.414L16.1,10.586a2,2,0,0,1,0,2.828Z" />
+                    </g>
+                </svg>
+            </a>
+            <a href="#contacts" draggable="false">контакты
+                <svg viewBox="0 0 24 24">
+                    <g>
+                        <path
+                            d="M10.811,18.707,9.4,17.293,14.689,12,9.4,6.707l1.415-1.414L16.1,10.586a2,2,0,0,1,0,2.828Z" />
+                    </g>
+                </svg>
+            </a>
+
+
+        </div>
+
+    </header>
+    <main>
+        <div id="preloader">
+            <img class="logoSmall" src="style/logo/Лого_домик_темный.png" alt="">
+            <div class="text">загрузка...</div>
+        </div>
+
+
+
+        <div class="grid">
+
+
+            <div class="mainParts" id="first">
+                <div class="leftbox">
+                    <div class="name">
+                        <img src="style/logo/Лого_темный.png" alt="">
+                    </div>
+                    <div class="text">то самое место
+                        новый танцевальный дом в сердце города</div>
+                    <a href="#contacts" draggable="false">записаться
+                    </a>
+
+                </div>
+                <div class="rightbox">
+                    <div class="gallery">
+                        <img src="style/gallery/IMG_3.PNG" alt="">
+                        <!-- <img src="style/gallery/IMG_5.PNG" alt=""> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="mainParts" id="directions">
+                <div class="label">
+                    <div class="name">направления</div>
+                    <!-- <div class="textRight">от классических основ до экспериментальных<br>форм современного танца. -->
+                    <!-- </div> -->
+                </div>
+                <div class="box">
+                    <div class="line">
+                        <div class="part"></div>
+                        <div class="part"></div>
+                        <div class="part"></div>
+                    </div>
+                    <div class="line">
+                        <div class="part"></div>
+                        <div class="part"></div>
+                        <div class="part"></div>
+                    </div>
+                    <div class="line">
+                        <div class="part"></div>
+                        <div class="part"></div>
+                        <div class="part"></div>
+                    </div>
+                    <div class="line">
+                        <div class="part"></div>
+                        <div class="part"></div>
+                        <div class="part" style="opacity: 0;"></div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="mainParts" id="teachers">
+                <div class="label">
+                    <div class="name">преподаватели</div>
+                </div>
+                <div class="box">
+                    <div class="line">
+                        <div class="part t1">
+                            <div class="circle">
+                            </div>
+                            <div class="info">
+                                <div class="name">Аня Бондарева</div>
+                                <div class="nameDirections">Какая-то crew & Annygma <span>& A(ffe)ction</span> <span>&
+                                        frame up pro</span></div>
+                            </div>
+                            <div class="but">
+                                <a href="teacher-1.html">подробнее</a>
+                            </div>
+                        </div>
+                        <div class="part t2">
+                            <div class="circle">
+                            </div>
+                            <div class="info">
+                                <div class="name">Настя Васильчук</div>
+                                <div class="nameDirections">hip-hop choreo <span>& hip-hop choreo pro</span></div>
+                            </div>
+                            <div class="but">
+                                <a href="teacher-2.html">подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="line">
+                        <div class="part t3">
+                            <div class="circle">
+                            </div>
+                            <div class="info">
+                                <div class="name">Аня Бондарева</div>
+                                <div class="nameDirections">Какая-то crew & Annygma & A(ffe)ction & frame up pro
+                                </div>
+                            </div>
+                            <div class="but">
+                                <a href="">подробнее</a>
+                            </div>
+                        </div>
+                        <div class="part t4">
+                            <div class="circle">
+                            </div>
+                            <div class="info">
+                                <div class="name">Аня Бондарева</div>
+                                <div class="nameDirections">Какая-то crew & Annygma & A(ffe)ction & frame up pro
+                                </div>
+                            </div>
+                            <div class="but">
+                                <a href="">подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="line">
+                        <div class="part t5">
+                            <div class="circle">
+                            </div>
+                            <div class="info">
+                                <div class="name">Аня Бондарева</div>
+                                <div class="nameDirections">Какая-то crew & Annygma & A(ffe)ction & frame up pro
+                                </div>
+                            </div>
+                            <div class="but">
+                                <a href="">подробнее</a>
+                            </div>
+                        </div>
+                        <div class="part t6">
+                            <div class="circle">
+                            </div>
+                            <div class="info">
+                                <div class="name">Аня Бондарева</div>
+                                <div class="nameDirections">Какая-то crew & Annygma & A(ffe)ction & frame up pro
+                                </div>
+                            </div>
+                            <div class="but">
+                                <a href="">подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="line">
+                        <div class="part t7">
+                            <div class="circle">
+                            </div>
+                            <div class="info">
+                                <div class="name">Аня Бондарева</div>
+                                <div class="nameDirections">Какая-то crew & Annygma & A(ffe)ction & frame up pro
+                                </div>
+                            </div>
+                            <div class="but">
+                                <a href="">подробнее</a>
+                            </div>
+                        </div>
+                        <div class="part t8">
+                            <div class="circle">
+                            </div>
+                            <div class="info">
+                                <div class="name">Аня Бондарева</div>
+                                <div class="nameDirections">Какая-то crew & Annygma & A(ffe)ction & frame up pro
+                                </div>
+                            </div>
+                            <div class="but">
+                                <a href="">подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="line ">
+                        <div class="part t9">
+                            <div class="circle">
+                            </div>
+                            <div class="info">
+                                <div class="name">Аня Бондарева</div>
+                                <div class="nameDirections">Какая-то crew & Annygma & A(ffe)ction & frame up pro
+                                </div>
+                            </div>
+                            <div class="but">
+                                <a href="">подробнее</a>
+                            </div>
+                        </div>
+                        <div class="part t10">
+                            <div class="circle">
+                            </div>
+                            <div class="info">
+                                <div class="name">Аня Бондарева</div>
+                                <div class="nameDirections">Какая-то crew & Annygma & A(ffe)ction & frame up pro
+                                </div>
+                            </div>
+                            <div class="but">
+                                <a href="">подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="line">
+                        <div class="part t11">
+                            <div class="circle">
+                            </div>
+                            <div class="info">
+                                <div class="name">Аня Бондарева</div>
+                                <div class="nameDirections">Какая-то crew & Annygma & A(ffe)ction & frame up pro
+                                </div>
+                            </div>
+                            <div class="but">
+                                <a href="">подробнее</a>
+                            </div>
+                        </div>
+                        <div class="part" style="opacity: 0;">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mainParts" id="timetable">
+                <div class="label">
+                    <div class="name">расписание</div>
+                </div>
+                <div class="schedule-container">
+                    <iframe src="https://ukkrytiietsekhgmailcom.impulsecrm.ru/widget/6" frameborder="0" scrolling="yes"
+                        title="Расписание занятий" style="border: 1px solid #ddd; border-radius: 8px;">
+
+                    </iframe>
+                </div>
+            </div>
+            <div class="mainParts" id="price">
+                <div class="label">
+                    <div class="name">стоимость</div>
+
+                    <div class="nav">
+                        <div class="part part1 open">
+                            <svg viewBox="0 0 24 24">
+                                <g>
+                                    <path
+                                        d="M12,15.5a1.993,1.993,0,0,1-1.414-.585L5.293,9.621,6.707,8.207,12,13.5l5.293-5.293,1.414,1.414-5.293,5.293A1.993,1.993,0,0,1,12,15.5Z" />
+                                </g>
+                            </svg>
+                            групповые
+                            <!-- <span>&nbsp;занятия</span> -->
+                        </div>
+                        <div class="part part2"><svg viewBox="0 0 24 24">
+                                <g>
+                                    <path
+                                        d="M12,15.5a1.993,1.993,0,0,1-1.414-.585L5.293,9.621,6.707,8.207,12,13.5l5.293-5.293,1.414,1.414-5.293,5.293A1.993,1.993,0,0,1,12,15.5Z" />
+                                </g>
+                            </svg>
+                            индивидуальные
+
+                            <!-- <span>&nbsp;занятия</span> -->
+                        </div>
+
+                        <div class="part part3">
+                            <svg viewBox="0 0 24 24">
+                                <g>
+                                    <path
+                                        d="M12,15.5a1.993,1.993,0,0,1-1.414-.585L5.293,9.621,6.707,8.207,12,13.5l5.293-5.293,1.414,1.414-5.293,5.293A1.993,1.993,0,0,1,12,15.5Z" />
+                                </g>
+                            </svg>
+                            самостоятельные
+                            <!-- <span>&nbsp;занятия</span> -->
+                        </div>
+
+                        <div class="part part4">
+                            <svg viewBox="0 0 24 24">
+                                <g>
+                                    <path
+                                        d="M12,15.5a1.993,1.993,0,0,1-1.414-.585L5.293,9.621,6.707,8.207,12,13.5l5.293-5.293,1.414,1.414-5.293,5.293A1.993,1.993,0,0,1,12,15.5Z" />
+                                </g>
+                            </svg>
+                            свадебная
+                            <!-- <span>&nbsp;постановка</span> -->
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+                <div class="classes classes1 open">
+
+                    <div class="class">
+                        <div class="name">
+                            групповые занятия
+                            <!-- <div class="nameMain">ГРУППОВЫЕ</div> -->
+                            <!-- <div class="nameMain">групповые</div> -->
+                            <!-- <div class="nameDop">занятия</div> -->
+                        </div>
+
+                        <!-- <div class="head"><span>—&nbsp;</span>стандартные абонементы</div>  -->
+                        <div class="head">СТАНДАРТНЫЕ АБОНЕМЕНТЫ </div>
+                        <div class="line">
+                            <div class="option">
+                                <div class="top">пробное*</div>
+                                <div class="value">бесплатно</div>
+                            </div>
+
+                            <div class="option">
+                                <div class="top">разовое</div>
+                                <div class="value">500 ₽</div>
+                            </div>
+                            <div class="option">
+                                <div class="top">5 занятий</div>
+                                <div class="value">2400 ₽</div>
+                            </div>
+                        </div>
+
+                        <div class="line">
+
+
+                            <div class="option">
+                                <div class="top">10 занятий</div>
+                                <div class="value">4300 ₽</div>
+                            </div>
+
+                            <div class="option">
+                                <div class="top">20 занятий</div>
+                                <div class="value">7700 ₽</div>
+                            </div>
+                            <div class="option">
+                                <div class="top">30 занятий</div>
+                                <div class="value">10900 ₽</div>
+                            </div>
+                        </div>
+                        <div class="bottomText">* скидка на покупку абонемента в<span>&nbsp;день
+                                пробного занятия</span>
+                        </div>
+
+
+                        <!-- <div class="head"><span>—&nbsp;</span>студенческие абонементы</div> -->
+                        <div class="head headsec">СТУДЕНЧЕСКИЕ АБОНЕМЕНТЫ </div>
+                        <div class="line">
+                            <div class="option">
+                                <div class="top">10 занятий</div>
+                                <div class="value">3700 ₽</div>
+                            </div>
+
+                            <div class="option">
+                                <div class="top">20 занятий</div>
+                                <div class="value">7000 ₽</div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="head"><span>—&nbsp;</span>полуторачасовые** абонементы</div> -->
+                        <div class="head headsec">ПОЛУТОРАЧАСОВЫЕ** АБОНЕМЕНТЫ</div>
+                        <div class="line">
+                            <div class="option">
+                                <div class="top">8 занятий</div>
+                                <div class="value">5600 ₽</div>
+                            </div>
+                        </div>
+                        <div class="bottomText">** подходят для группы&nbsp;<span>frame up pro</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="classes classes2">
+
+                    <div class="class">
+                        <div class="name">
+                            индивидуальные занятия
+                            <!-- <div class="nameMain">ИНДИВИДУАЛЬНЫЕ</div>
+                            <div class="nameDop">занятия</div> -->
+                        </div>
+                        <!-- <div class="head">стандартные</div> -->
+                        <div class="dopText">
+                            <span>че?</span>&nbsp;а ни че
+                        </div>
+
+                        <div class="head">СТАНДАРТНЫЕ АБОНЕМЕНТЫ </div>
+
+                        <div class="line">
+
+                            <div class="option">
+                                <div class="top">разовое</div>
+                                <div class="value">1700 ₽</div>
+                            </div>
+                            <div class="option">
+                                <div class="top">сплит</div>
+                                <div class="value">2200 ₽</div>
+                            </div>
+                            <!-- <div class="option">
+                                <div class="top">4 занятия</div>
+                                <div class="value">6400 ₽</div>
+                            </div>
+                            <div class="option">
+                                <div class="top">6 занятий</div>
+                                <div class="value">9300 ₽</div>
+                            </div> -->
+
+                        </div>
+                        <div class="line">
+                            <div class="option">
+                                <div class="top">4 занятия</div>
+                                <div class="value">6400 ₽</div>
+                            </div>
+                            <div class="option">
+                                <div class="top">6 занятий</div>
+                                <div class="value">9300 ₽</div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="classes classes3">
+
+                    <div class="class">
+                        <div class="name">
+                            самостоятельные занятия
+                            <!-- <div class="nameMain">САМОСТОЯТЕЛЬНЫЕ</div>
+                            <div class="nameDop">занятия</div> -->
+
+                        </div>
+                        <div class="dopText">только для владельцев<span> действующих абонементов</span>
+                        </div>
+
+                        <!-- <div class="head">стандартные</div> -->
+
+                        <div class="head">СТАНДАРТНЫЕ АБОНЕМЕНТЫ </div>
+
+                        <div class="line">
+
+                            <div class="option">
+                                <div class="top">11:00 - 17:00</div>
+                                <div class="value">300 ₽/час</div>
+                            </div>
+                            <div class="option">
+                                <div class="top">17:00 - 22:00</div>
+                                <div class="value">450 ₽/час</div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="classes classes4">
+
+                    <div class="class">
+                        <div class="name"> свадебная постановка
+                            <!-- <div class="nameMain">СВАДЕБНАЯ</div>
+                            <div class="nameDop">постановка</div> -->
+                        </div>
+
+                        <!-- <div class="head">стандартные</div> -->
+
+                        <div class="dopText">среднее количество занятий на одну постановку&nbsp;<span>- от 4 до 8
+                            </span>
+                        </div>
+                        <div class="head">СТАНДАРТНЫЕ АБОНЕМЕНТЫ </div>
+
+                        <div class="line">
+
+                            <div class="option">
+                                <div class="top">пробное</div>
+                                <div class="value">1900 ₽</div>
+                            </div>
+
+                            <div class="option">
+                                <div class="top">разовое</div>
+                                <div class="value">2100 ₽</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+                <div class="aboutParts">
+                    <p>длительность каждого занятия - 1 час</p> <div class="ln"></div>
+                    <p>срок действия всех абонементов - 30
+                        дней</p>
+
+                </div>
+            </div>
+            <div class="mainParts" id="rent">
+                <div class="label">
+                    <div class="name">аренда</div>
+                </div>
+                <div class="box">
+                    <div class="leftbox">
+                        <div class="nav">
+                            <div class="part part1 open">
+                                дневная
+                                <div class="ln"></div>
+                            </div>
+                            <div class="part part2">
+                                ночная
+                                <div class="ln"></div>
+                            </div>
+                        </div>
+
+                        <div class="classes dayRent open">
+
+                            <!-- <div class="head">зал побольше</div> -->
+                            <div class="head">ЗАЛ ПОБОЛЬШЕ</div>
+                            <div class="line">
+                                <div class="option">
+                                    <div class="top">до 7 человек</div>
+                                    <div class="value">900 ₽/час</div>
+                                </div>
+
+                                <div class="option">
+                                    <div class="top">8-12 человек</div>
+                                    <div class="value">1100 ₽/час</div>
+                                </div>
+
+                                <div class="option">
+                                    <div class="top">от 13 человек</div>
+                                    <div class="value">1500 ₽/час</div>
+                                </div>
+
+                            </div>
+
+                            <!-- <div class="head">зал поменьше</div> -->
+                            <div class="head">ЗАЛ ПОМЕНЬШЕ</div>
+                            <div class="line">
+                                <div class="option">
+                                    <div class="top">до 7 человек</div>
+                                    <div class="value">700 ₽/час</div>
+                                </div>
+
+                                <div class="option">
+                                    <div class="top">8-12 человек</div>
+                                    <div class="value">900 ₽/час</div>
+                                </div>
+
+                                <div class="option">
+                                    <div class="top">от 13 человек</div>
+                                    <div class="value">1200 ₽/час</div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="classes nightRent">
+
+                            <div class="class">
+                                <div class="head">ВСЕ ЗАЛЫ</div>
+                                <div class="time">c 23.00 до 6.00</div>
+
+                                <div class="line">
+
+                                    <div class="option">
+                                        <div class="top">
+                                            понедельник - четверг
+                                        </div>
+                                        <div class="value">7900 ₽</div>
+                                    </div>
+                                    <div class="option">
+
+                                        <div class="top">
+                                            пятница - воскресенье
+                                        </div>
+                                        <div class="value">8600 ₽</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="aboutParts">
+                                <p>залог 3000 ₽ за ночную аренду</p>
+                            </div>
+
+                        </div>
+
+
+
+
+                    </div>
+                    <div class="rightbox">
+                        <img src="style/gallery/IMG_1.PNG" alt="">
+                    </div>
+
+                </div>
+            </div>
+            <div class="mainParts" id="questions">
+                <div class="label">
+                    <div class="name">вопросы</div>
+                </div>
+
+                <div class="part subscription">
+                    <div class="name">
+                        про абонементы
+                    </div>
+
+                    <div class="boxQuestions">
+                        <div class="partQuestions ">
+                            <div class="problem">Доминика, есть ли пробное занятие?
+                                <svg viewBox="0 0 24 24">
+                                    <g>
+                                        <path
+                                            d="M17.293,15.207,12,9.914,6.707,15.207,5.293,13.793,10.586,8.5a2,2,0,0,1,2.828,0l5.293,5.293Z" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="answer">А хуй его знает, я же не Доминика.</div>
+
+                        </div>
+                        <div class="partQuestions ">
+                            <div class="problem">Доминика, есть ли пробное занятие?
+                                <svg viewBox="0 0 24 24">
+                                    <g>
+                                        <path
+                                            d="M17.293,15.207,12,9.914,6.707,15.207,5.293,13.793,10.586,8.5a2,2,0,0,1,2.828,0l5.293,5.293Z" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="answer">А хуй его знает, я же не Доминика.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="part exercise">
+                    <div class="name">
+                        про занятия
+                    </div>
+
+                    <div class="boxQuestions">
+                        <div class="partQuestions ">
+                            <div class="problem">Доминика, есть
+                                <svg viewBox="0 0 24 24">
+                                    <g>
+                                        <path
+                                            d="M17.293,15.207,12,9.914,6.707,15.207,5.293,13.793,10.586,8.5a2,2,0,0,1,2.828,0l5.293,5.293Z" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="answer">А хуй его знает, я же не Доминика.</div>
+                        </div>
+                        <div class="partQuestions ">
+                            <div class="problem">Доминика, есть ли пробное занятие? dfdfdfff ffhhhg hbn jjjjghgfgfd
+                                <svg viewBox="0 0 24 24">
+                                    <g>
+                                        <path
+                                            d="M17.293,15.207,12,9.914,6.707,15.207,5.293,13.793,10.586,8.5a2,2,0,0,1,2.828,0l5.293,5.293Z" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="answer">А хуй его знает, я же не Доминика. А хуй его знает, я же не
+                                Доминика.А
+                                хуй его знает, я же не Доминика.А хуй его знает, я же не Доминика.А хуй его знает, я
+                                же
+                                не Доминика.А хуй его знает, я же не Доминика.</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="mainParts" id="contacts">
+                <!-- <div class="label">
+                    <div class="name">контакты</div>
+                </div> -->
+                <div class="box">
+
+                    <div class="leftbox">
+                        <div class="label">контакты
+                        </div>
+                        <div class="address part">
+                            <div class="name">
+                                АДРЕС
+                            </div>
+                            <div class="block">
+                                <div class="street">г. Воронеж, ул. Свободы, 65</div>
+                                <div class="scheduleA">пн-пт: 13.00 - 21.00</div>
+                                <div class="scheduleB">сб-вс: 10.00 - 21.00</div>
+                            </div>
+
+                        </div>
+                        <div class="number part">
+                            <div class="name">ТЕЛЕФОН</div>
+                            <div class="block">+7 (903) 650 9509</div>
+                        </div>
+                        <div class="social part">
+                            <div class="name">СОЦСЕТИ</div>
+                            <div class="block">
+                                <div class="s"></div>
+                                <div class="s"></div>
+                                <div class="s"></div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rightbox">
+                        <iframe src="https://yandex.ru/map-widget/v1/-/CPE-mY1i" frameborder="0"
+                            title="Местоположение нашего офиса на Яндекс.Картах"
+                            style="border: 1px solid #ddd; border-radius: 10px;">
+                        </iframe>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <footer>
+                <div class="box">
+                    <p class="copyright">© 2025 mifka</p>
+                    <img src="style/pasha/2026-02-13 13.21.02.jpg" alt="">
+
+
+
+                    <div class="application">
+                        <div class="title">установите наше <br> приложение</div>
+
+                        <div class="install">
+                            <a class="link android" href="">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="m21.762,9.942L4.67.378c-.721-.466-1.635-.504-2.393-.099-.768.411-1.246,1.208-1.246,2.08v19.282c0,.872.477,1.668,1.246,2.079.755.404,1.668.37,2.393-.098l17.092-9.564c.756-.423,1.207-1.192,1.207-2.058s-.451-1.635-1.207-2.058Zm-5.746-1.413l-2.36,2.36L5.302,2.534l10.714,5.995ZM2.604,21.906V2.094l9.941,9.906L2.604,21.906Zm2.698-.439l8.355-8.355,2.36,2.36-10.714,5.995Zm15.692-8.78l-3.552,1.987-2.674-2.674,2.674-2.674,3.552,1.987c.363.203.402.548.402.686s-.039.483-.402.686Z" />
+                                </svg>
+                                <div class="text">
+                                    cкачать в
+                                    <span>Google Play</span>
+                                </div>
+                            </a>
+                            <a class="link iphone" href="https://apps.apple.com/app/id6736709651">
+                                <svg viewBox="0 0 24 24">
+                                    <g>
+                                        <path id="_Path_"
+                                            d="M18.546,12.763c0.024-1.87,1.004-3.597,2.597-4.576c-1.009-1.442-2.64-2.323-4.399-2.378    c-1.851-0.194-3.645,1.107-4.588,1.107c-0.961,0-2.413-1.088-3.977-1.056C6.122,5.927,4.25,7.068,3.249,8.867    c-2.131,3.69-0.542,9.114,1.5,12.097c1.022,1.461,2.215,3.092,3.778,3.035c1.529-0.063,2.1-0.975,3.945-0.975    c1.828,0,2.364,0.975,3.958,0.938c1.64-0.027,2.674-1.467,3.66-2.942c0.734-1.041,1.299-2.191,1.673-3.408    C19.815,16.788,18.548,14.879,18.546,12.763z" />
+                                        <path id="_Path_2"
+                                            d="M15.535,3.847C16.429,2.773,16.87,1.393,16.763,0c-1.366,0.144-2.629,0.797-3.535,1.829    c-0.895,1.019-1.349,2.351-1.261,3.705C13.352,5.548,14.667,4.926,15.535,3.847z" />
+                                    </g>
+                                </svg>
+
+                                <div class="text">
+                                    cкачать в
+                                    <span>App Store</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+            <div class="AllKop">
+                <div class="kop"></div>
+                <div class="kop"></div>
+                <div class="kop"></div>
+                <div class="kop"></div>
+                <div class="kop"></div>
+                <div class="kop"></div>
+                <div class="kop"></div>
+                <div class="kop"></div>
+                <div class="kop"></div>
+                <div class="kop"></div>
+                <div class="kop"></div>
+                <div class="kop"></div>
+            </div>
+        </div>
+
+
+    </main>
+
+    <script src="index-js.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,340 @@
+/* .AllKop {
+    padding-left: 8.5vw;
+    padding-right: 8.5vw;
+    position: absolute;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    width: 100%;
+    height: 100%;
+}
+
+.AllKop .kop {
+    flex: 1;
+    background-color: red;
+    opacity: 0.1;
+
+    display: none;
+} */
+
+
+:root {
+    --white: #fff;
+
+    --mainGrey: #e6e2d9;
+    --mainOrange: #ffc965;
+    --mainGreen: #b7c69f;
+    --mainBlack: #323637;
+}
+
+@font-face {
+    font-family: 'Involve-Medium';
+    src: url('style/font/Involve-Medium.otf');
+    /* font-weight: 400; */
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Involve-SemiBold';
+    src: url('style/font/Involve-SemiBold.otf');
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Gogol-Regular';
+    src: url('style/font/Gogol-Regular.otf');
+    font-style: normal;
+    font-display: swap;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    /* Отступ для фиксированного header */
+    background-color: var(--white);
+}
+
+body {
+    /* font-family: "Montserrat", sans-serif; */
+    /* font-family: 'Involve-Medium', sans-serif; */
+    /* font-family: 'Involve-SemiBold', sans-serif; */
+    /* font-family: 'Gogol-Regular', sans-serif; */
+
+    font-family: 'Involve-Medium', sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+
+
+
+
+header {
+    /* transition: all 0.3s; */
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 1920px;
+    width: 100vw;
+    height: 100px;
+
+    z-index: 99;
+    background-color: rgba(255, 255, 255, 0.85);
+
+    backdrop-filter: blur(20px);
+    /* border-radius: 0 0 20px 20px; */
+    border-bottom: solid 1px var(--mainGrey);
+}
+
+header.hidden {
+    /* opacity: 0; */
+
+    transform: translateY(-100px)translateX(-50%);
+}
+
+.headerBox {
+    position: absolute;
+    display: flex;
+    align-items: center;
+
+    width: 83vw;
+    height: 100%;
+    margin-left: 8.5vw;
+    margin-right: 8.5vw;
+}
+
+.headerBox .teacher{
+    font-size: 30px;
+    color: var(--mainBlack);
+}
+/* .headerBox .logo {
+    position: absolute;
+    cursor: pointer;
+    left: 0px;
+}
+
+.headerBox .logoBig {
+    height: 40px;
+    width: auto;
+    display: block;
+} */
+
+/* .headerBox .logoSmall {
+    height: 40px;
+    width: auto;
+    display: none;
+    opacity: 0;
+} */
+
+.headerBox .menu {
+    position: absolute;
+    display: flex;
+    align-items: center;
+
+    right: 0;
+    height: 100%;
+}
+
+.headerBox .menu a {
+    transition: all 0.3s;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    margin-left: 15px;
+    padding: 8px;
+
+    /* text-transform: uppercase; */
+    font-size: 19px;
+    color: var(--mainBlack);
+    text-decoration: none;
+}
+
+.headerBox .menu a:nth-child(1) {
+    margin-left: 0px;
+}
+
+
+
+
+.headerBox .burger {
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    display: none;
+    cursor: pointer;
+
+    right: 0;
+    height: auto;
+    width: auto;
+}
+
+
+.headerBox .burger svg {
+    height: 2.6em;
+    transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.headerBox .burger .line {
+    fill: none;
+    stroke: var(--mainBlack);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+    transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+        stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.headerBox .burger .line-top-bottom {
+    stroke-dasharray: 12 63;
+}
+
+.headerBox .burger.open svg {
+    transform: rotate(-45deg);
+}
+
+.headerBox .burger.open svg .line-top-bottom {
+    stroke-dasharray: 20 300;
+    stroke-dashoffset: -32.42;
+}
+
+header .menuBurger {
+    transition: height 0.5s;
+    position: absolute;
+    left: 0;
+    top: 100px;
+    width: 100vw;
+    height: 0vh;
+    background-color: var(--white);
+}
+
+header .menuBurger.open {
+    height: 100vh;
+    padding-top: 30px;
+}
+
+
+header .menuBurger a {
+    transition: all 0.2s;
+    pointer-events: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    left: 0;
+    width: auto;
+    padding: 10px;
+    /* padding-left: 50px; */
+    padding-left: 8.5vw;
+    font-size: 23px;
+    color: var(--mainBlack);
+    text-decoration: none;
+    transform: translateY(-20px);
+    opacity: 0;
+}
+
+
+header .menuBurger.open a {
+    transform: translateY(0px);
+    pointer-events: all;
+    opacity: 1;
+}
+
+header .menuBurger.open a:nth-child(1) {
+    transition: all 0.2s, transform 0.3s 0s, opacity 0.3s 0s;
+}
+
+header .menuBurger.open a:nth-child(2) {
+    transition: all 0.2s, transform 0.3s 0.1s, opacity 0.3s 0.1s;
+}
+
+header .menuBurger.open a:nth-child(3) {
+    transition: all 0.2s, transform 0.3s 0.2s, opacity 0.3s 0.2s;
+}
+
+header .menuBurger.open a:nth-child(4) {
+    transition: all 0.2s, transform 0.3s 0.3s, opacity 0.3s 0.3s;
+}
+
+header .menuBurger.open a:nth-child(5) {
+    transition: all 0.2s, transform 0.3s 0.4s, opacity 0.3s 0.4s;
+}
+
+header .menuBurger.open a:nth-child(6) {
+    transition: all 0.2s, transform 0.3s 0.5s, opacity 0.3s 0.5s;
+}
+
+header .menuBurger.open a:nth-child(7) {
+    transition: all 0.2s, transform 0.3s 0.6s, opacity 0.3s 0.6s;
+}
+
+
+header .menuBurger a svg {
+    transition: all 0.3s;
+    position: absolute;
+    right: 40px;
+    height: 30px;
+    width: 30px;
+    fill: var(--mainOrange);
+    opacity: 0;
+}
+
+
+header .menuBurger a:hover,
+header .menu a:hover {
+    color: var(--mainOrange);
+}
+
+header .menuBurger a:hover svg {
+    opacity: 1;
+}
+
+
+
+
+
+.grid {
+
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    max-width: 1920px;
+}
+
+main{
+        display: flex;
+    justify-content: center;
+}
+.box{
+    margin-top: 100px;
+    font-size: 20px;
+    width: 1000px;
+}
+
+
+
+
+
+
+@media (max-width: 1279px) {
+    .headerBox {
+        /* background-color: rgb(191, 255, 0); */
+    }
+
+    .headerBox .menu {
+        display: none;
+    }
+
+    .headerBox .burger {
+        display: flex;
+    }
+}
